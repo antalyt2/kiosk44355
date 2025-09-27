@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -14,7 +14,7 @@ type Tour = {
   price: number; // TL
   region: string; // Bölge
   departure: string; // Çıkış Noktası
-  transport: string; // Ulaşım Tipi
+  transport: string; // Ula��ım Tipi
   durationBucket: "1-3" | "4-7" | "8-10" | "10+";
   period: string; // Dönem
 };
@@ -60,7 +60,7 @@ const ALL_TOURS: Tour[] = [
     departure: "Ankara",
     transport: "Uçak",
     durationBucket: "1-3",
-    period: "Kış",
+    period: "K��ş",
   },
   {
     id: "kapadokya",
@@ -184,6 +184,8 @@ const DURATIONS: Tour["durationBucket"][] = ["1-3", "4-7", "8-10", "10+"];
 const PERIODS = ["Yıl Boyu", "İlkbahar", "Yaz", "Sonbahar", "Kış"];
 
 export default function Tours() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [showSuggest, setShowSuggest] = useState(false);
   const [price, setPrice] = useState<[number, number]>([0, 50000]);
@@ -193,6 +195,14 @@ export default function Tours() {
   const [durations, setDurations] = useState<Tour["durationBucket"][]>([]);
   const [periods, setPeriods] = useState<string[]>([]);
   const [sort, setSort] = useState("pop");
+
+  useEffect(() => {
+    const qp =
+      searchParams.get("query") ||
+      searchParams.get("q") ||
+      searchParams.get("tur");
+    if (qp) setQ(qp);
+  }, [searchParams]);
 
   const suggestions = useMemo(
     () =>
@@ -265,7 +275,18 @@ export default function Tours() {
             )}
           </div>
           <div className="sm:col-span-2 flex items-end">
-            <button className="btn btn-primary h-10 w-full">Tur Ara</button>
+            <button
+              className="btn btn-primary h-10 w-full"
+              onClick={() =>
+                navigate(
+                  q.trim()
+                    ? `/tours?query=${encodeURIComponent(q.trim())}`
+                    : "/tours",
+                )
+              }
+            >
+              Tur Ara
+            </button>
           </div>
         </div>
       </div>
