@@ -197,7 +197,10 @@ export default function Tours() {
   const [sort, setSort] = useState("pop");
 
   useEffect(() => {
-    const qp = searchParams.get("query") || searchParams.get("q") || searchParams.get("tur");
+    const qp =
+      searchParams.get("query") ||
+      searchParams.get("q") ||
+      searchParams.get("tur");
     if (qp) setQ(qp);
   }, [searchParams]);
 
@@ -274,7 +277,13 @@ export default function Tours() {
           <div className="sm:col-span-2 flex items-end">
             <button
               className="btn btn-primary h-10 w-full"
-              onClick={() => navigate(q.trim() ? `/tours?query=${encodeURIComponent(q.trim())}` : "/tours")}
+              onClick={() =>
+                navigate(
+                  q.trim()
+                    ? `/tours?query=${encodeURIComponent(q.trim())}`
+                    : "/tours",
+                )
+              }
             >
               Tur Ara
             </button>

@@ -49,7 +49,9 @@ export default function SearchBar() {
                   const q = tourRef.current?.value?.trim() || "";
                   if (q) {
                     sessionStorage.setItem("tour:query", q);
-                    window.dispatchEvent(new CustomEvent("tour:query", { detail: q }));
+                    window.dispatchEvent(
+                      new CustomEvent("tour:query", { detail: q }),
+                    );
                     navigate(`/tours?query=${encodeURIComponent(q)}`);
                   } else {
                     navigate(`/tours`);
@@ -67,7 +69,9 @@ export default function SearchBar() {
                     onChange={(e) => {
                       const v = e.target.value;
                       sessionStorage.setItem("tour:query", v);
-                      window.dispatchEvent(new CustomEvent("tour:query", { detail: v }));
+                      window.dispatchEvent(
+                        new CustomEvent("tour:query", { detail: v }),
+                      );
                     }}
                   />
                 </div>

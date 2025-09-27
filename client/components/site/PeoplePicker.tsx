@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Minus, Plus, Users } from "lucide-react";
 
 export interface PeopleCounts {
@@ -52,11 +56,25 @@ export default function PeoplePicker({ value, onChange }: Props) {
           <div className="grid grid-cols-3 items-center gap-2">
             <Label>Yetişkin</Label>
             <div className="col-span-2 flex items-center justify-end gap-2">
-              <Button type="button" size="icon" variant="outline" onClick={() => dec("adults")} className="h-8 w-8">
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => dec("adults")}
+                className="h-8 w-8"
+              >
                 <Minus className="h-4 w-4" />
               </Button>
-              <div className="w-8 text-center font-semibold">{value.adults}</div>
-              <Button type="button" size="icon" variant="outline" onClick={() => inc("adults")} className="h-8 w-8">
+              <div className="w-8 text-center font-semibold">
+                {value.adults}
+              </div>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => inc("adults")}
+                className="h-8 w-8"
+              >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
@@ -64,11 +82,25 @@ export default function PeoplePicker({ value, onChange }: Props) {
           <div className="grid grid-cols-3 items-center gap-2">
             <Label>Çocuk</Label>
             <div className="col-span-2 flex items-center justify-end gap-2">
-              <Button type="button" size="icon" variant="outline" onClick={() => dec("children")} className="h-8 w-8">
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => dec("children")}
+                className="h-8 w-8"
+              >
                 <Minus className="h-4 w-4" />
               </Button>
-              <div className="w-8 text-center font-semibold">{value.children}</div>
-              <Button type="button" size="icon" variant="outline" onClick={() => inc("children")} className="h-8 w-8">
+              <div className="w-8 text-center font-semibold">
+                {value.children}
+              </div>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => inc("children")}
+                className="h-8 w-8"
+              >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
@@ -76,17 +108,33 @@ export default function PeoplePicker({ value, onChange }: Props) {
           <div className="grid grid-cols-3 items-center gap-2">
             <Label>Bebek</Label>
             <div className="col-span-2 flex items-center justify-end gap-2">
-              <Button type="button" size="icon" variant="outline" onClick={() => dec("infants")} className="h-8 w-8">
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => dec("infants")}
+                className="h-8 w-8"
+              >
                 <Minus className="h-4 w-4" />
               </Button>
-              <div className="w-8 text-center font-semibold">{value.infants}</div>
-              <Button type="button" size="icon" variant="outline" onClick={() => inc("infants")} className="h-8 w-8">
+              <div className="w-8 text-center font-semibold">
+                {value.infants}
+              </div>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                onClick={() => inc("infants")}
+                className="h-8 w-8"
+              >
                 <Plus className="h-4 w-4" />
               </Button>
             </div>
           </div>
           <div className="flex justify-end">
-            <Button onClick={() => setOpen(false)} className="h-9">Tamam</Button>
+            <Button onClick={() => setOpen(false)} className="h-9">
+              Tamam
+            </Button>
           </div>
         </div>
       </PopoverContent>

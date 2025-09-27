@@ -46,7 +46,8 @@ export default function Header() {
       const q = sessionStorage.getItem("tour:query") || "";
       setTourQuery(q);
     } catch {}
-    const handler = (e: any) => setTourQuery(e.detail || sessionStorage.getItem("tour:query") || "");
+    const handler = (e: any) =>
+      setTourQuery(e.detail || sessionStorage.getItem("tour:query") || "");
     window.addEventListener("tour:query", handler as any);
     return () => window.removeEventListener("tour:query", handler as any);
   }, []);
