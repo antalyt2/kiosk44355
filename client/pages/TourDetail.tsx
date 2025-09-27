@@ -34,6 +34,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { ExternalLink, Maximize2, PlayCircle, Star } from "lucide-react";
+import PeoplePicker from "@/components/site/PeoplePicker";
+import TourReservationFlow from "@/components/site/TourReservationFlow";
 
 const FALLBACK_IMAGES = [
   "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1600&auto=format&fit=crop",
