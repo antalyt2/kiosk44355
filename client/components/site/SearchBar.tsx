@@ -9,6 +9,7 @@ export default function SearchBar() {
   const toRef = useRef<HTMLInputElement>(null);
   const dateRef = useRef<HTMLInputElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
+  const tourRef = useRef<HTMLInputElement>(null);
   const onTransferSubmit = (e: FormEvent) => {
     e.preventDefault();
     const from = fromRef.current?.value?.trim() || "";
@@ -41,14 +42,33 @@ export default function SearchBar() {
             </TabsList>
 
             <TabsContent value="tur">
-              <form className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <form
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const q = tourRef.current?.value?.trim() || "";
+                  if (q) {
+                    sessionStorage.setItem("tour:query", q);
+                    window.dispatchEvent(new CustomEvent("tour:query", { detail: q }));
+                    navigate(`/tours?query=${encodeURIComponent(q)}`);
+                  } else {
+                    navigate(`/tours`);
+                  }
+                }}
+              >
                 <div className="lg:col-span-2">
                   <label className="block text-xs font-semibold text-slate-700">
                     Nereye?
                   </label>
                   <input
+                    ref={tourRef}
                     className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     placeholder="Şehir / Ülke"
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      sessionStorage.setItem("tour:query", v);
+                      window.dispatchEvent(new CustomEvent("tour:query", { detail: v }));
+                    }}
                   />
                 </div>
                 <div>
