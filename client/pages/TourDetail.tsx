@@ -511,7 +511,9 @@ export default function TourDetail() {
             </div>
 
             <div className="mt-4">
-              <Button className="w-full h-11">Rezervasyonu Tamamla</Button>
+              <Button className="w-full h-11" onClick={() => setFlowOpen(true)}>
+                Rezervasyonu Tamamla
+              </Button>
             </div>
 
             <Separator className="my-4" />
