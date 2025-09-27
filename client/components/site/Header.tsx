@@ -23,6 +23,7 @@ export default function Header() {
   const [showBanner, setShowBanner] = useState(true);
   const [lang, setLang] = useState("TR");
   const [currency, setCurrency] = useState("TL");
+  const [tourQuery, setTourQuery] = useState("");
 
   useEffect(() => {
     const d = localStorage.getItem("topBanner:dismissed");
@@ -39,6 +40,16 @@ export default function Header() {
   useEffect(() => {
     localStorage.setItem("pref:currency", currency);
   }, [currency]);
+
+  useEffect(() => {
+    try {
+      const q = sessionStorage.getItem("tour:query") || "";
+      setTourQuery(q);
+    } catch {}
+    const handler = (e: any) => setTourQuery(e.detail || sessionStorage.getItem("tour:query") || "");
+    window.addEventListener("tour:query", handler as any);
+    return () => window.removeEventListener("tour:query", handler as any);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-md supports-[backdrop-filter]:bg-white/60">
@@ -105,20 +116,41 @@ export default function Header() {
           </div>
 
           <nav className="hidden md:flex items-center gap-1">
-            {nav.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={({ isActive }) =>
-                  cn(
-                    "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
-                    isActive && "text-primary bg-primary/10",
-                  )
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
+            {nav.map((n) => {
+              if (n.to === "/tours") {
+                const to = tourQuery.trim()
+                  ? `/tours?query=${encodeURIComponent(tourQuery.trim())}`
+                  : "/tours";
+                return (
+                  <NavLink
+                    key={n.to}
+                    to={to}
+                    className={({ isActive }) =>
+                      cn(
+                        "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
+                        isActive && "text-primary bg-primary/10",
+                      )
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                );
+              }
+              return (
+                <NavLink
+                  key={n.to}
+                  to={n.to}
+                  className={({ isActive }) =>
+                    cn(
+                      "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
+                      isActive && "text-primary bg-primary/10",
+                    )
+                  }
+                >
+                  {n.label}
+                </NavLink>
+              );
+            })}
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
@@ -156,21 +188,43 @@ export default function Header() {
         {open && (
           <div className="md:hidden pb-4">
             <nav className="grid gap-1">
-              {nav.map((n) => (
-                <NavLink
-                  key={n.to}
-                  to={n.to}
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
-                      isActive && "text-primary bg-primary/10",
-                    )
-                  }
-                >
-                  {n.label}
-                </NavLink>
-              ))}
+              {nav.map((n) => {
+                if (n.to === "/tours") {
+                  const to = tourQuery.trim()
+                    ? `/tours?query=${encodeURIComponent(tourQuery.trim())}`
+                    : "/tours";
+                  return (
+                    <NavLink
+                      key={n.to}
+                      to={to}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
+                          isActive && "text-primary bg-primary/10",
+                        )
+                      }
+                    >
+                      {n.label}
+                    </NavLink>
+                  );
+                }
+                return (
+                  <NavLink
+                    key={n.to}
+                    to={n.to}
+                    onClick={() => setOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        "px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100",
+                        isActive && "text-primary bg-primary/10",
+                      )
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                );
+              })}
               <div className="flex items-center gap-2 pt-2">
                 <Link to="#" className="btn btn-outline h-10 px-4 flex-1">
                   Giriş
