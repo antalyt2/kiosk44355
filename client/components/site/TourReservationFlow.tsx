@@ -53,6 +53,14 @@ export default function TourReservationFlow({
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [voucherOpen, setVoucherOpen] = useState(false);
 
+  useEffect(() => {
+    if (open) {
+      setDetailsOpen(true);
+      setPaymentOpen(false);
+      setVoucherOpen(false);
+    }
+  }, [open]);
+
   // left fields
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
