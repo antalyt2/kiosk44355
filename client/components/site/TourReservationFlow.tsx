@@ -337,10 +337,10 @@ export default function TourReservationFlow({
                 </div>
                 <div>
                   <div className="font-semibold">Toplam Fiyat</div>
-                  <div>Yetişkin: {prices.adult.toLocaleString("tr-TR")} TL</div>
-                  <div>Çocuk: {prices.child.toLocaleString("tr-TR")} TL</div>
-                  <div>Bebek: {prices.infant.toLocaleString("tr-TR")} TL</div>
-                  <div className="text-lg font-bold text-primary mt-1">Toplam: {total.toLocaleString("tr-TR")} TL</div>
+                  <div>Yetişkin: {(counts.adults * prices.adult).toLocaleString("tr-TR")} TL</div>
+                  <div>Çocuk: {(counts.children * prices.child).toLocaleString("tr-TR")} TL</div>
+                  <div>Bebek: {(counts.infants * prices.infant).toLocaleString("tr-TR")} TL</div>
+                  <div className="text-lg font-bold text-primary mt-1">Genel Toplam: {total.toLocaleString("tr-TR")} TL</div>
                 </div>
               </div>
             </div>
