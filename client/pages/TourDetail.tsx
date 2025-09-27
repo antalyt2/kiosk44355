@@ -447,63 +447,17 @@ export default function TourDetail() {
 
             <div className="mt-4 grid grid-cols-1 gap-3">
               <div>
-                <Label className="text-xs">Yetişkin</Label>
-                <Select
-                  value={String(adults)}
-                  onValueChange={(v) => setAdults(Number(v))}
-                >
-                  <SelectTrigger className="h-10">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                      <SelectItem key={n} value={String(n)}>
-                        {n}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Label className="text-xs">Çocuk</Label>
-                <Select
-                  value={String(children)}
-                  onValueChange={(v) => setChildren(Number(v))}
-                >
-                  <SelectTrigger className="h-10">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {[0, 1, 2, 3, 4, 5, 6].map((n) => (
-                      <SelectItem key={n} value={String(n)}>
-                        {n}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Label className="text-xs">Kişi Sayıları</Label>
+                <PeoplePicker
+                  value={{ adults, children, infants }}
+                  onChange={(v) => {
+                    setAdults(v.adults);
+                    setChildren(v.children);
+                    setInfants(v.infants);
+                  }}
+                />
                 <div className="mt-1 text-[11px] text-slate-500">
-                  Çocuk kişi başı: {childUnit.toLocaleString("tr-TR")} TL
-                </div>
-              </div>
-              <div>
-                <Label className="text-xs">Bebek</Label>
-                <Select
-                  value={String(infants)}
-                  onValueChange={(v) => setInfants(Number(v))}
-                >
-                  <SelectTrigger className="h-10">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {[0, 1, 2, 3].map((n) => (
-                      <SelectItem key={n} value={String(n)}>
-                        {n}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <div className="mt-1 text-[11px] text-slate-500">
-                  Bebek kişi başı: {infantUnit.toLocaleString("tr-TR")} TL
+                  Çocuk kişi başı: {childUnit.toLocaleString("tr-TR")} TL — Bebek kişi başı: {infantUnit.toLocaleString("tr-TR")} TL
                 </div>
               </div>
               <div>
