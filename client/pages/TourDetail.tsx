@@ -140,7 +140,18 @@ export default function TourDetail() {
   const [flowOpen, setFlowOpen] = useState(false);
 
   return (
-    <div className="container max-w-7xl container-px py-6">
+    <>
+      <TourReservationFlow
+        open={flowOpen}
+        onOpenChange={setFlowOpen}
+        tourTitle={detail.title}
+        tourCode={detail.code}
+        dateLabel={selectedOption.label}
+        departureTimes={detail.departureTimes}
+        counts={{ adults, children, infants }}
+        prices={{ adult: adultPrice, child: childUnit, infant: infantUnit }}
+      />
+      <div className="container max-w-7xl container-px py-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-8">
           {/* Gallery */}
@@ -547,6 +558,7 @@ export default function TourDetail() {
         </aside>
       </div>
     </div>
+    </>
   );
 }
 
