@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,7 +14,7 @@ type Tour = {
   price: number; // TL
   region: string; // Bölge
   departure: string; // Çıkış Noktası
-  transport: string; // Ulaşım Tipi
+  transport: string; // Ula��ım Tipi
   durationBucket: "1-3" | "4-7" | "8-10" | "10+";
   period: string; // Dönem
 };
@@ -60,7 +60,7 @@ const ALL_TOURS: Tour[] = [
     departure: "Ankara",
     transport: "Uçak",
     durationBucket: "1-3",
-    period: "Kış",
+    period: "K��ş",
   },
   {
     id: "kapadokya",
