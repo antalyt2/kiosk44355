@@ -137,6 +137,7 @@ export default function TourDetail() {
   const total =
     adults * adultPrice + children * childUnit + infants * infantUnit;
   const [rating, setRating] = useState<number>(0);
+  const [flowOpen, setFlowOpen] = useState(false);
 
   return (
     <div className="container max-w-7xl container-px py-6">
